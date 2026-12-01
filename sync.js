@@ -2,7 +2,7 @@
    Mantém as mesmas "ações" que o api.php tinha, mas tudo roda no navegador.
    - Sem firebaseUrl no config.js: dados salvos no navegador (localStorage).
    - Com firebaseUrl: dados compartilhados entre aparelhos (Firebase Realtime Database via REST). */
-const CFG=Object.assign({firebaseUrl:'',recruiterPassword:'vaga2026',masterPassword:'master2026'},window.LINKEDOUT_CONFIG||{});
+const CFG=Object.assign({firebaseUrl:'',recruiterPassword:'vaga2026',masterPassword:'master2026',authorName:'Gustavo'},window.LINKEDOUT_CONFIG||{});
 const REMOTE=String(CFG.firebaseUrl||'').trim().replace(/\/+$/,'');
 const FRIENDLY='Não foi possível conectar agora. Tente novamente em instantes.';
 const MAX_RESUME=2*1024*1024;
@@ -257,3 +257,10 @@ async function openResume(id){
   }catch(e){if(w)w.close();alert('Não foi possível abrir o currículo.');}
 }
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-resume]');if(a){e.preventDefault();openResume(a.dataset.resume);}});
+
+/* Crédito discreto no rodapé de todas as páginas (nome definido em config.js > authorName). */
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!CFG.authorName)return;
+  const f=document.createElement('footer');f.className='credit';f.textContent='Desenvolvido por '+CFG.authorName;
+  document.body.appendChild(f);
+});
